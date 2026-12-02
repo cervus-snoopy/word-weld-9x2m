@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Weld — weld words into a crossword</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>WORD WELD</h1>
+  <p class="tagline">Weld words into a crossword. Every word must cross another.</p>
+</header>
+
+<section class="hud" aria-label="Score">
+  <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="hud-score">0</span></div>
+  <div class="stat"><span class="stat-label">Welds</span><span class="stat-value" id="hud-welds">0 / 7</span></div>
+  <div class="stat"><span class="stat-label">Words left</span><span class="stat-value" id="hud-left">8</span></div>
+  <div class="stat"><span class="stat-label">Moves</span><span class="stat-value" id="hud-moves">0</span></div>
+</section>
+
+<main class="layout">
+  <section class="board-wrap" aria-label="Crossword board">
+    <div id="board" class="board" role="grid" aria-label="10 by 10 crossword board"></div>
+    <p id="message" class="message info" role="status">Pick a word from the bank, then click the board to weld it in.</p>
+  </section>
+
+  <aside class="panel" aria-label="Word bank and controls">
+    <h2>Word bank</h2>
+    <div id="bank" class="bank"></div>
+    <div class="controls">
+      <button type="button" id="btn-rotate" class="btn">Rotate (R)</button>
+      <button type="button" id="btn-undo" class="btn">Undo (U)</button>
+      <button type="button" id="btn-hint" class="btn">Hint −10 (H)</button>
+      <button type="button" id="btn-new" class="btn">New game</button>
+      <button type="button" id="btn-end" class="btn">Finish</button>
+      <button type="button" id="btn-mute" class="btn">🔊 Sound on</button>
+      <button type="button" id="btn-howto" class="btn">How to play</button>
+    </div>
+    <section class="rules" aria-label="How to play">
+      <h3>How to play</h3>
+      <ol>
+        <li>Pick a word from the bank.</li>
+        <li>Click the board to place it. The first word goes anywhere.</li>
+        <li>Every word after the first must <strong>weld</strong>: cross a word already on the board, on a shared letter, at a right angle.</li>
+        <li>Letters score 1 point, each weld scores 5, a double weld adds 10, finishing all eight words adds 25.</li>
+        <li>Par is 7 welds. Arrows move the preview, Enter places, R rotates, U undoes, H hints.</li>
+      </ol>
+      <p class="twist"><strong>The twist:</strong> you are not guessing a word — you are building the crossword. Every placement has to weld, so the puzzle is choosing <em>where</em> each word crosses.</p>
+    </section>
+  </aside>
+</main>
+
+<div id="overlay-howto" class="overlay open" role="dialog" aria-label="How to play Word Weld">
+  <div class="card">
+    <h2>WORD WELD</h2>
+    <p class="lede">Eight words. One board. Weld them all into a crossword.</p>
+    <ol>
+      <li>Pick a word from the bank, then click the board to place it.</li>
+      <li>The first word goes anywhere. Every word after it must <strong>weld</strong>: cross a word already on the board, on a shared letter, at a right angle.</li>
+      <li>Letters score 1, welds score 5, a double weld adds 10, finishing all eight words adds 25. Par is 7 welds.</li>
+      <li>Words cannot touch side by side or run along each other — a weld is always a crossing.</li>
+    </ol>
+    <p class="twist"><strong>The twist:</strong> you are not guessing a word — you are building the crossword. The puzzle is choosing <em>where</em> each word crosses.</p>
+    <p class="keys">Mouse or keyboard: arrows move the preview · Enter places · R rotates · U undoes · H hints (−10) · Esc puts the word back</p>
+    <button type="button" id="btn-start" class="btn big">Start welding</button>
+  </div>
+</div>
+
+<div id="overlay-end" class="overlay" role="dialog" aria-label="Game over">
+  <div class="card">
+    <h2>Board finished</h2>
+    <p id="end-stars" class="stars" aria-label="Star rating">★★★</p>
+    <dl class="sheet">
+      <div><dt>Score</dt><dd id="end-score">0</dd></div>
+      <div><dt>Welds</dt><dd id="end-welds">0 welds (par 7)</dd></div>
+      <div><dt>Words</dt><dd id="end-words">0 of 8 words placed</dd></div>
+      <div><dt>Moves</dt><dd id="end-moves">0 moves · 0 hints</dd></div>
+    </dl>
+    <p id="end-note" class="note"></p>
+    <button type="button" id="btn-again" class="btn big">Play again</button>
+  </div>
+</div>
+
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
